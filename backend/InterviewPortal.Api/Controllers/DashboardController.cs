@@ -1,3 +1,4 @@
+using InterviewPortal.Api.Data;
 using InterviewPortal.Api.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,12 +13,14 @@ public class DashboardController : ControllerBase
     [HttpGet("summary")]
     public ActionResult<DashboardSummary> GetSummary()
     {
-        return Ok(new DashboardSummary
+        var summary = new DashboardSummary
         {
-            TotalUsers = 128,
-            ActiveProjects = 18,
-            Applications = 42,
-            PendingRequests = 9
-        });
+            TotalUsers = SampleDataStore.Users.Count,
+            ActiveProjects = SampleDataStore.Projects.Count(p => p.Status == "Active"),
+            Applications = SampleDataStore.Applications.Count,
+            PendingRequests = SampleDataStore.Applications.Count(a => a.Status == "Pending")
+        };
+
+        return Ok(summary);
     }
 }

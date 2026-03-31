@@ -318,3 +318,178 @@ th {
     align-items: start;
   }
 }
+
+/* ===== Controls (Search + Dropdown) ===== */
+.section-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.section-controls select {
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.section-controls select:hover {
+  border-color: #6366f1;
+}
+
+/* ===== Table Polish ===== */
+.table-wrapper {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #ffffffcc;
+}
+
+tbody tr {
+  transition: 0.2s ease;
+}
+
+tbody tr:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+/* ===== Pagination (MATCHES YOUR DESIGN) ===== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 18px;
+  padding-top: 12px;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.pagination button {
+  border: none;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  background: #e2e8f0;
+  color: #0f172a;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: linear-gradient(90deg, #4f46e5, #2563eb);
+  color: #fff;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  text-align: center;
+  padding: 24px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.page-input {
+  width: 140px;              /* 🔥 increased size */
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.page-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+
+.dashboard-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.section-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.section-controls select {
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.table-wrapper {
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+tbody tr:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination button {
+  border-radius: 12px;
+  padding: 8px 14px;
+  border: none;
+  background: #e2e8f0;
+  cursor: pointer;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: linear-gradient(90deg, #4f46e5, #2563eb);
+  color: white;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+}
+
+.pagination-info {
+  color: #475569;
+}
+
+.page-input {
+  width: 140px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  text-align: center;
+}

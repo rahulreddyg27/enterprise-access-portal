@@ -8,8 +8,8 @@ const demoUsers = [
 ]
 
 function LoginPage() {
-  const [email, setEmail] = useState('admin@portal.com')
-  const [password, setPassword] = useState('Admin123!')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
@@ -20,33 +20,29 @@ function LoginPage() {
     setLoading(true)
 
     try {
-      const response = await fetch('https://localhost:7084/api/auth/login', {
+      const response = await fetch('https://localhost:58924/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       })
 
       if (!response.ok) {
-        throw new Error('Login failed. Please check the demo credentials.')
+        const errorText = await response.text()
+        throw new Error(errorText || 'Login failed')
       }
 
       const data = await response.json()
+
+      // ✅ Store real auth data only
       localStorage.setItem('token', data.token)
       localStorage.setItem('fullName', data.fullName)
       localStorage.setItem('email', data.email)
       localStorage.setItem('role', data.role)
+
       navigate('/dashboard')
-    } catch (apiError) {
-      const matched = demoUsers.find((user) => user.email === email && user.password === password)
-      if (matched) {
-        localStorage.setItem('token', 'demo-token')
-        localStorage.setItem('fullName', email.split('@')[0])
-        localStorage.setItem('email', email)
-        localStorage.setItem('role', matched.role)
-        navigate('/dashboard')
-      } else {
-        setError(apiError.message)
-      }
+    } catch (err) {
+      console.error('Login error:', err)
+      setError(err.message || 'Something went wrong. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -56,26 +52,32 @@ function LoginPage() {
     <div className="login-page">
       <div className="login-card">
         <div className="login-hero">
-          <p className="eyebrow">Interview Demo</p>
-          <h2>React + .NET Enterprise Portal</h2>
-          <p>
-            Demonstrates login, role-based access, dashboard metrics, breadcrumbs,
-            sidebar navigation, and clean enterprise styling.
-          </p>
+          <p className="eyebrow">Enterprise Portal</p>
+          <h2>Sign In</h2>
+          <p>Secure login to access your dashboard.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
           <label>
             Email
-            <input value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
           </label>
 
           <label>
             Password
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
           </label>
 
-          {error ? <div className="error-box">{error}</div> : null}
+          {error && <div className="error-box">{error}</div>}
 
           <button className="primary-button" type="submit" disabled={loading}>
             {loading ? 'Signing in...' : 'Sign in'}
@@ -87,6 +89,7 @@ function LoginPage() {
             <div>Manager: manager@portal.com / Manager123!</div>
             <div>Viewer: viewer@portal.com / Viewer123!</div>
           </div>
+
         </form>
       </div>
     </div>

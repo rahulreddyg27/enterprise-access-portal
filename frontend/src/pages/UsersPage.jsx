@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { usersData } from '../data/users'
 
 function UsersPage() {
   const [users, setUsers] = useState([])
@@ -7,7 +6,7 @@ function UsersPage() {
   useEffect(() => {
     const token = localStorage.getItem('token')
 
-    fetch('http://localhost:58925/api/users', {
+    fetch('https://localhost:58924/api/users', {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -17,8 +16,9 @@ function UsersPage() {
         return response.json()
       })
       .then((data) => setUsers(data))
-      .catch(() => {
-        setUsers(usersData)
+      .catch((err) => {
+        console.error('Failed to fetch User data:', err)
+        setError('Failed to load User page')
       })
   }, [])
 

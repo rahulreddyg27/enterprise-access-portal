@@ -1,14 +1,13 @@
-import { useEffect, useMemo, useState } from 'react'
-import { applicationsData } from '../data/applications'
+import { useEffect, useState } from 'react'
 
 function ApplicationsPage() {
   const [applications, setApplications] = useState([])
-  const [search, setSearch] = useState('')
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     const token = localStorage.getItem('token')
 
-    fetch('http://localhost:58925/api/applications', {
+    fetch('https://localhost:58924/api/applications', {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -18,19 +17,11 @@ function ApplicationsPage() {
         return response.json()
       })
       .then((data) => setApplications(data))
-      .catch(() => {
-        setApplications(applicationsData)
+      .catch((err) => {
+        console.error('Failed to fetch applications:', err)
+        setError('Failed to load applications')
       })
   }, [])
-
-  const filteredApplications = useMemo(() => {
-    return applications.filter((application) =>
-      [application.name, application.owner, application.status]
-        .join(' ')
-        .toLowerCase()
-        .includes(search.toLowerCase()),
-    )
-  }, [applications, search])
 
   return (
     <div className="panel">
@@ -39,35 +30,28 @@ function ApplicationsPage() {
           <p className="eyebrow">Application Inventory</p>
           <h2>Applications</h2>
         </div>
-        <input
-          className="search-box"
-          placeholder="Search applications"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
       </div>
 
-      <div className="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Owner</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {filteredApplications.map((application) => (
-              <tr key={application.id}>
-                <td>{application.id}</td>
-                <td>{application.name}</td>
-                <td>{application.owner}</td>
-                <td><span className="badge">{application.status}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      {error && (
+        <div className="error-message">
+          {error}
+        </div>
+      )}
+
+      <div className="card-grid single-row">
+        {applications.length === 0 && !error ? (
+          <p>No applications found</p>
+        ) : (
+          applications.map((application) => (
+            <article className="stat-card" key={application.id}>
+              <p>{application.name}</p>
+              <h3>{application.projectName}</h3>
+              <small>
+                {application.environment} • {application.health}
+              </small>
+            </article>
+          ))
+        )}
       </div>
     </div>
   )

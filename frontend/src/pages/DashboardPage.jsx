@@ -1,7 +1,4 @@
 import { useEffect, useState } from 'react'
-import { usersData } from '../data/users'
-import { projectsData } from '../data/projects'
-import { applicationsData } from '../data/applications'
 
 function DashboardPage() {
   const [summary, setSummary] = useState({
@@ -11,62 +8,29 @@ function DashboardPage() {
     pendingRequests: 0,
   })
 
+  const [error, setError] = useState('')
+
   useEffect(() => {
     const token = localStorage.getItem('token')
 
-    Promise.all([
-      fetch('http://localhost:58925/api/users', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }).then((response) => {
-        if (!response.ok) throw new Error('Users API unavailable')
+    fetch('https://localhost:58924/api/dashboard/summary', {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('API unavailable')
+        }
         return response.json()
-      }),
-
-      fetch('http://localhost:58925/api/projects', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }).then((response) => {
-        if (!response.ok) throw new Error('Projects API unavailable')
-        return response.json()
-      }),
-
-      fetch('http://localhost:58925/api/applications', {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      }).then((response) => {
-        if (!response.ok) throw new Error('Applications API unavailable')
-        return response.json()
-      }),
-    ])
-      .then(([users, projects, applications]) => {
-        setSummary({
-          totalUsers: users.length,
-          activeProjects: projects.filter(
-            (project) => project.status?.toLowerCase() === 'active'
-          ).length,
-          applications: applications.length,
-          pendingRequests: applications.filter(
-            (application) => application.status?.toLowerCase() === 'pending'
-          ).length,
-        })
       })
-      .catch((error) => {
-        console.error('Dashboard data load failed:', error)
-
-        setSummary({
-          totalUsers: usersData.length,
-          activeProjects: projectsData.filter(
-            (project) => project.status.toLowerCase() === 'active'
-          ).length,
-          applications: applicationsData.length,
-          pendingRequests: applicationsData.filter(
-            (application) => application.status.toLowerCase() === 'pending'
-          ).length,
-        })
+      .then((data) => {
+        setSummary(data)
+        setError('')
+      })
+      .catch((err) => {
+        console.error('Failed to fetch summary:', err)
+        setError('Failed to load dashboard summary')
       })
   }, [])
 
@@ -89,6 +53,8 @@ function DashboardPage() {
           </p>
         </div>
       </section>
+
+      {error && <div className="error-box">{error}</div>}
 
       <section className="card-grid">
         {cards.map((card) => (

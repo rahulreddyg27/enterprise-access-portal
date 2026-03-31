@@ -6,5 +6,5 @@ public class ApplicationItem
     public string Name { get; set; } = string.Empty;
     public string ProjectName { get; set; } = string.Empty;
     public string Environment { get; set; } = string.Empty;
-    public string Health { get; set; } = string.Empty;
+    public string Status { get; set; } = string.Empty;
 }

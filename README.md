@@ -61,9 +61,7 @@ If backend starts on a different HTTPS port, update these files with your actual
 
 Replace `https://localhost:7084` with your backend URL.
 
-## What to say in interview
+## Explanation
 
-You can explain it like this:
-
-> I built a role-based enterprise access portal using React and ASP.NET Core Web API. The application demonstrates authentication, protected routes, dashboard metrics, breadcrumb-based navigation, and admin-style page organization. I used clean UI layout patterns because the I emphasized on user-friendly design, hierarchy, and page fluency.
+> I developed this enterprise access management portal using React for the frontend and ASP.NET Core for the backend. The application implements role-based access control, secure authentication using JWT, and dynamic dashboards. It is designed with a clean and scalable architecture, focusing on usability, modularity, and real-world enterprise use cases.
 
